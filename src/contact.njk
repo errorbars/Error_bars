@@ -5,6 +5,7 @@ navKey: contact
 permalink: /contact/
 description: Questions, corrections or article pitches.
 ---
+{%- set formReady = site.formspreeId and site.formspreeId != "your-form-id" -%}
 <section class="page-banner on-dark">
   <div class="wrap">
     <h1>Contact</h1>
@@ -22,7 +23,7 @@ description: Questions, corrections or article pitches.
       </div>
       <div id="pitch">
         <h2>Pitch an article</h2>
-        <p>Tell us the idea in two or three sentences, which subject it fits, and why it's interesting. Pick "Article pitch" in the form.</p>
+        <p>Tell us the idea in two or three sentences, which subject it fits, and why it's interesting.{% if formReady %} Pick "Article pitch" in the form.{% else %} Email it to us with "Pitch" in the subject line.{% endif %}</p>
       </div>
       <div>
         <h2>Follow</h2>
@@ -34,16 +35,23 @@ description: Questions, corrections or article pitches.
       </div>
     </div>
 
-    <form class="form" action="https://formspree.io/f/{{ site.formspreeId }}" method="POST">
-      <div>
+    {% if formReady %}
+    <form class="form" action="https://formspree.io/f/{{ site.formspreeId }}" method="POST" data-contact-form>
+      <p class="form__status" role="status" aria-live="polite" hidden></p>
+      <div class="field">
         <label for="name">Name</label>
-        <input id="name" name="name" type="text" autocomplete="name" required>
+        <input id="name" name="name" type="text" autocomplete="name" required
+               data-error-empty="Enter your name.">
+        <p class="field__error" id="name-error" hidden></p>
       </div>
-      <div>
+      <div class="field">
         <label for="email">Email</label>
-        <input id="email" name="email" type="email" autocomplete="email" required>
+        <input id="email" name="email" type="email" autocomplete="email" required
+               data-error-empty="Enter your email address so we can reply."
+               data-error-invalid="Enter an email address like name@example.com.">
+        <p class="field__error" id="email-error" hidden></p>
       </div>
-      <div>
+      <div class="field">
         <label for="topic">What's this about?</label>
         <select id="topic" name="topic">
           <option>General question</option>
@@ -52,12 +60,20 @@ description: Questions, corrections or article pitches.
           <option>Shop order</option>
         </select>
       </div>
-      <div>
+      <div class="field">
         <label for="message">Message</label>
-        <textarea id="message" name="message" required></textarea>
+        <textarea id="message" name="message" required
+                  data-error-empty="Write a message before sending."></textarea>
+        <p class="field__error" id="message-error" hidden></p>
       </div>
-      <button class="btn" type="submit">Send message</button>
+      <button class="btn" type="submit" data-label-busy="Sending…">Send message</button>
       <p class="form__hint">We usually reply within a few days.</p>
     </form>
+    {% else %}
+    <div class="form-off">
+      <h2>Send us a message</h2>
+      <p>The message form is on its way. Until it's ready, email <a class="text-link" href="mailto:{{ site.email }}">{{ site.email }}</a> and we'll reply within a few days.</p>
+    </div>
+    {% endif %}
   </div>
 </section>

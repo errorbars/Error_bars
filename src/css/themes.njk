@@ -1,0 +1,43 @@
+---
+permalink: /css/themes.css
+eleventyExcludeFromCollections: true
+---
+/* Generated from src/_data/themes.json. Edit colors there, not here. */
+{%- for t in themes %}
+{%- set c = t.colors %}
+{% if loop.first %}:root,
+{% endif %}:root[data-theme="{{ t.id }}"] {
+  color-scheme: {{ t.scheme }};
+  --bg: {{ c.bg }};
+  --bg2: {{ c.bg2 }};
+  --card: {{ c.card }};
+  --fg: {{ c.fg }};
+  --fg2: {{ c.fg2 }};
+  --line: {{ c.line }};
+  --line-strong: {{ c.lineStrong }};
+  --field: {{ c.field }};
+  --inv-bg: {{ c.invBg }};
+  --inv-fg: {{ c.invFg }};
+  --inv-fg2: {{ c.invFg2 }};
+  --inv-line: {{ c.invLine }};
+  --btn-bg: {{ c.btnBg }};
+  --btn-fg: {{ c.btnFg }};
+  --accent: {{ c.accent }};
+  --danger: {{ c.danger }};
+  --select-bg: {{ c.selectBg }};
+  --select-fg: {{ c.selectFg }};
+  --focus: {{ c.focus }};
+  --inv-focus: {{ c.invFocus }};
+  --media: {{ c.media }};
+  --overlay: {{ c.overlay }};
+{%- for name, s in t.subjects %}
+  --{{ name }}: {{ s.mark }};
+  --{{ name }}-ink: {{ s.ink }};
+  --{{ name }}-inv: {{ s.inv }};
+{%- endfor %}
+}
+{%- endfor %}
+
+{% for name, s in themes[0].subjects -%}
+.s-{{ name }} { --s-mark: var(--{{ name }}); --s-ink: var(--c-{{ name }}); }
+{% endfor %}

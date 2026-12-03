@@ -1,10 +1,12 @@
-{#- Reusable story card. variant: "light" (white card) or "dark" (on black). -#}
+{#- Reusable story card.
+    variant: "light" (card surface, also inside dark bands), "plain" (no box), "dark" (on a dark band) -#}
 {% macro card(post, variant="light", showDek=false) %}
 {%- set sub = post.data.subject | subject -%}
-<article class="card card--{{ variant }}" style="--subject: {{ sub.color }}; --subject-ink: {{ sub.ink }};">
+<article class="card card--{{ variant }} s-{{ sub.slug }}{% if variant == 'light' %} ctx-light{% endif %}">
   <a href="{{ post.url }}">
-    <div class="card__media">
+    <div class="card__media media">
       <img src="{{ post.data.image }}" alt="{{ post.data.imageAlt }}" width="1600" height="1000" loading="lazy">
+      <span class="card__bar" aria-hidden="true"></span>
     </div>
     <div class="card__body">
       <p class="kicker">{{ sub.name }}</p>
@@ -19,11 +21,13 @@
 </article>
 {% endmacro %}
 
-{% macro product(item, compact=false) %}
+{% macro product(item, compact=false, level=3) %}
 <article class="product">
-  <img src="{{ item.image }}" alt="{{ item.name }}" width="1000" height="1000" loading="lazy">
+  <div class="media">
+    <img src="{{ item.image }}" alt="{{ item.name }}" width="1000" height="1000" loading="lazy">
+  </div>
   <div class="product__body">
-    <h3 class="product__name">{{ item.name }}</h3>
+    <h{{ level }} class="product__name">{{ item.name }}</h{{ level }}>
     <p class="product__price">{{ item.price }}</p>
     {% if not compact %}
     <p class="product__desc">{{ item.description }}</p>

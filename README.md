@@ -4,6 +4,10 @@ A magazine-style website for science articles on physics, math, chemistry and bi
 
 Every article is a single Markdown file. Add one and it appears on the homepage, its subject page, and the "Keep reading" lists automatically.
 
+Readers can switch between four looks with the **Theme** button in the header: **Journal** (clean and modern), **Archive** (aged paper, 1950s journals), **Riso** (two-ink collage print) and **Cosmos** (dark). The choice is remembered in their browser; with no choice made, phones and laptops in dark mode get Cosmos.
+
+The design rules live in [`DESIGN.md`](DESIGN.md). Read it before changing how anything looks.
+
 ---
 
 ## Turn the website on (one time)
@@ -69,16 +73,23 @@ Keep each photo under about 500 KB so pages load quickly ([squoosh.app](https://
 
 | What | Where |
 |---|---|
-| Site name, tagline, email, social links | `src/_data/site.json` |
-| Subject names, colors, banner text | `src/_data/subjects.json` |
+| Site name, tagline, email, social links, Formspree ID | `src/_data/site.json` |
+| Subject names and banner text | `src/_data/subjects.json` |
 | Shop products and prices | `src/_data/merch.json` |
-| Colors, fonts, spacing | `src/css/style.css` |
+| Theme colors (all four themes) | `src/_data/themes.json` |
+| Fonts, spacing, theme textures and photo effects | `src/css/style.css` |
 
-### Make the contact form work
+Changed a color? Check it's still readable: `python3 scripts/check-contrast.py` tests every text and background pair in every theme and lists anything below the accessibility minimum.
 
-1. Create a free account at [formspree.io](https://formspree.io) and make a new form.
-2. Copy the form ID (the part after `/f/` in its address).
-3. Paste it as `formspreeId` in `src/_data/site.json`.
+### Turn on the contact form
+
+Until you do this, the Contact page shows your email address instead of a form, so no message can get lost.
+
+1. Put your real address in `email` in `src/_data/site.json` (it's `hello@yoursite.com` for now).
+2. Create a free account at [formspree.io](https://formspree.io) and make a new form.
+3. Copy the form ID (the part after `/f/` in its address) and paste it as `formspreeId` in `src/_data/site.json`.
+
+The form then checks what people type, shows clear messages if something's missing, and sends without leaving the page.
 
 ### Sell from the shop
 
@@ -108,14 +119,16 @@ Buy a domain (around ₹800–1,200 a year for a `.com`), then in **Settings →
 src/
   articles/         one .md file per article
   images/           all photos (articles, subjects, merch, site)
-  _data/            site settings, subjects, shop products
-  _includes/        page layouts, header, footer, card designs
-  css/style.css     all styling
+  _data/            site settings, subjects, shop products, themes.json (theme colors)
+  _includes/        page layouts, header (with theme menu), footer, card designs
+  css/style.css     all styling; css/themes.njk turns themes.json into CSS
   index.njk         homepage
   subject.njk       the Physics / Math / Chemistry / Biology pages
   shop.njk, contact.njk, 404.njk
 article-template.md copy this to start a new article
+DESIGN.md           the design rules: spacing, type, colors, themes, motion
+scripts/            check-contrast.py, the color checker
 .github/workflows/  the automatic build-and-publish setup
 ```
 
-Fonts: Schibsted Grotesk and Source Serif 4, both under the SIL Open Font License (see `src/fonts/`).
+Fonts: Schibsted Grotesk, Source Serif 4, Old Standard TT, Archivo and Bodoni Moda, all under the SIL Open Font License (see `src/fonts/`).

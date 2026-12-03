@@ -16,7 +16,7 @@ description: Pins, tees, stickers and notebooks for people who read footnotes fo
 <section class="section">
   <div class="wrap">
     <div class="products">
-      {%- for item in merch %}{{ product(item) }}{% endfor %}
+      {%- for item in merch %}{{ product(item, false, 2) }}{% endfor %}
     </div>
   </div>
 </section>

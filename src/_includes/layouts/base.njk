@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="{{ themes[0].id }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,8 +8,19 @@
   <meta property="og:title" content="{{ title or site.name }}">
   <meta property="og:description" content="{{ dek or description or site.description }}">
   {% if image %}<meta property="og:image" content="{{ image }}">{% endif %}
+  <script>
+    /* Apply the reader's saved theme before the page paints. No saved choice: follow the device. */
+    (function () {
+      var ids = [{% for t in themes %}"{{ t.id }}"{% if not loop.last %}, {% endif %}{% endfor %}], t = null;
+      try { t = localStorage.getItem("eb-theme"); } catch (e) {}
+      if (ids.indexOf(t) < 0) {
+        t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "cosmos" : "{{ themes[0].id }}";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
   <link rel="icon" href="/images/site/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/themes.css">
   <link rel="stylesheet" href="/css/style.css">
   {% if content and 'class="katex' in content %}<link rel="stylesheet" href="/css/katex/katex.min.css">{% endif %}
 </head>

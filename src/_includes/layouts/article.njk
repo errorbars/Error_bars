@@ -3,7 +3,7 @@ layout: layouts/base.njk
 ---
 {%- from "partials/cards.njk" import card with context -%}
 {%- set sub = subject | subject -%}
-<article style="--subject: {{ sub.color }}; --subject-ink: {{ sub.ink }};">
+<article class="s-{{ sub.slug }}">
   <header class="article__head">
     <a class="kicker" href="/{{ sub.slug }}/">{{ sub.name }}</a>
     <h1 class="article__title">{{ title }}</h1>
@@ -16,7 +16,9 @@ layout: layouts/base.njk
   </header>
 
   <figure class="article__hero">
-    <img src="{{ image }}" alt="{{ imageAlt }}" width="1600" height="1000" fetchpriority="high">
+    <div class="media">
+      <img src="{{ image }}" alt="{{ imageAlt }}" width="1600" height="1000" fetchpriority="high">
+    </div>
     {% if imageCaption or imageCredit %}
     <figcaption>{{ imageCaption }}{% if imageCredit %}<span class="credit">{{ imageCredit }}</span>{% endif %}</figcaption>
     {% endif %}

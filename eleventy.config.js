@@ -5,7 +5,12 @@ import katex from "katex";
 
 const subjects = JSON.parse(readFileSync("./src/_data/subjects.json", "utf8"));
 
+const site = JSON.parse(readFileSync("./src/_data/site.json", "utf8"));
+
 export default function (eleventyConfig) {
+  if (!site.formspreeId || site.formspreeId === "your-form-id") {
+    console.warn("[Error Bars] The contact form is hidden: set formspreeId in src/_data/site.json to turn it on.");
+  }
   // Makes every "/..." link work when the site lives at username.github.io/repo-name/
   eleventyConfig.addPlugin(HtmlBasePlugin);
 
@@ -19,7 +24,7 @@ export default function (eleventyConfig) {
   });
 
   // Files copied to the site as-is
-  eleventyConfig.addPassthroughCopy("src/css");
+  eleventyConfig.addPassthroughCopy("src/css/*.css");
   eleventyConfig.addPassthroughCopy("src/js");
   eleventyConfig.addPassthroughCopy("src/images");
   eleventyConfig.addPassthroughCopy("src/fonts");
@@ -58,7 +63,7 @@ export default function (eleventyConfig) {
   });
   eleventyConfig.addFilter("limit", (arr, n) => (arr || []).slice(0, n));
   eleventyConfig.addFilter("subject", (slug) =>
-    subjects.find((s) => s.slug === slug) || { slug, name: slug, color: "#999", ink: "#555" }
+    subjects.find((s) => s.slug === slug) || { slug, name: slug }
   );
   eleventyConfig.addFilter("readableDate", (date) =>
     new Date(date).toLocaleDateString("en-GB", {

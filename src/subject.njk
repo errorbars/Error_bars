@@ -11,10 +11,12 @@ eleventyComputed:
 ---
 {%- from "partials/cards.njk" import card with context -%}
 {%- set posts = collections.posts | bySubject(s.slug) -%}
-<div style="--subject: {{ s.color }}; --subject-ink: {{ s.ink }};">
+<div class="s-{{ s.slug }}">
 
-  <section class="subject-hero">
-    <img class="subject-hero__img" src="{{ s.image }}" alt="" width="2000" height="900" fetchpriority="high">
+  <section class="subject-hero on-dark">
+    <div class="media">
+      <img class="subject-hero__img" src="{{ s.image }}" alt="" width="2000" height="900" fetchpriority="high">
+    </div>
     <div class="subject-hero__text">
       <div class="wrap">
         <h1>{{ s.name }}</h1>
@@ -30,8 +32,10 @@ eleventyComputed:
       {% if posts.length %}
       {%- set lead = posts[0] %}
       <article class="lead">
-        <a href="{{ lead.url }}">
-          <img class="lead__img" src="{{ lead.data.image }}" alt="{{ lead.data.imageAlt }}" width="1600" height="1000">
+        <a href="{{ lead.url }}" tabindex="-1" aria-hidden="true">
+          <div class="media">
+            <img class="lead__img" src="{{ lead.data.image }}" alt="" width="1600" height="1000">
+          </div>
         </a>
         <div>
           <time class="lead__date" datetime="{{ lead.date | isoDate }}">{{ lead.date | readableDate }}</time>
@@ -45,7 +49,9 @@ eleventyComputed:
       </article>
 
       {% if posts.length > 1 %}
-      <h2 class="stripe-title" style="margin-bottom: 28px;">More {{ s.name | lower }} stories</h2>
+      <div class="section__head">
+        <h2 class="stripe-title">More {{ s.name | lower }} stories</h2>
+      </div>
       <div class="grid-3">
         {%- for p in posts | without(lead.url) %}{{ card(p, "plain", true) }}{% endfor %}
       </div>
@@ -55,7 +61,7 @@ eleventyComputed:
       <div class="empty">
         <h2>No {{ s.name | lower }} stories yet</h2>
         <p>New articles are on the way. Want to write the first one?</p>
-        <p style="margin-top: 20px;"><a class="btn" href="/contact/#pitch">Pitch an article</a></p>
+        <p style="margin-top: var(--s-5);"><a class="btn" href="/contact/#pitch">Pitch an article</a></p>
       </div>
       {% endif %}
     </div>

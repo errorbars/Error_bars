@@ -15,7 +15,7 @@
       <ul class="nav__list">
         {%- for sub in subjects %}
         <li>
-          <a class="nav__link" href="/{{ sub.slug }}/" style="--subject: {{ sub.color }}"
+          <a class="nav__link s-{{ sub.slug }}" href="/{{ sub.slug }}/"
              {% if active == sub.slug %}aria-current="page"{% endif %}>{{ sub.name }}</a>
         </li>
         {%- endfor %}
@@ -26,5 +26,31 @@
         <li><a class="btn nav__cta" href="/contact/#pitch">Write for us</a></li>
       </ul>
     </nav>
+
+    <button class="theme-btn" type="button" aria-expanded="false" aria-controls="theme-panel" hidden>
+      <span class="theme-btn__swatch" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+      <span class="theme-btn__label">Theme</span><span class="visually-hidden">: <span data-theme-name>{{ themes[0].name }}</span></span>
+    </button>
+
+    <div class="theme-panel" id="theme-panel">
+      <fieldset>
+        <legend>Choose how the site looks</legend>
+        {%- for t in themes %}
+        {%- set c = t.colors %}
+        <label class="theme-opt theme-opt--{{ t.id }}">
+          <input type="radio" name="theme" value="{{ t.id }}" data-name="{{ t.name }}">
+          <span class="theme-opt__swatch" aria-hidden="true"
+                style="--o-bg: {{ c.bg }}; --o-fg: {{ c.fg }}; --o-line: {{ c.line }}; --o-p: {{ t.subjects.physics.mark }}; --o-m: {{ t.subjects.math.mark }}; --o-c: {{ t.subjects.chemistry.mark }}; --o-b: {{ t.subjects.biology.mark }};">
+            <span class="theme-opt__aa">Aa</span>
+          </span>
+          <span>
+            <span class="theme-opt__name">{{ t.name }}</span>
+            <span class="theme-opt__desc">{{ t.description }}</span>
+          </span>
+          <svg class="theme-opt__check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+        </label>
+        {%- endfor %}
+      </fieldset>
+    </div>
   </div>
 </header>
